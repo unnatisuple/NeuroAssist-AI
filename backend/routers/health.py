@@ -13,6 +13,7 @@ router = APIRouter(tags=["Health"])
 
 
 @router.get("/health", response_model=HealthResponse)
+@router.get("/api/health", response_model=HealthResponse)
 async def health_check():
     """General health check endpoint."""
     # Check MongoDB
@@ -45,6 +46,7 @@ async def health_check():
 
 
 @router.get("/health/db")
+@router.get("/api/health/db")
 async def health_db():
     """Perform a real ping check against MongoDB."""
     try:
@@ -60,7 +62,9 @@ async def health_db():
 
 
 @router.get("/health/groq")
+@router.get("/api/health/groq")
 @router.get("/health/gemini")
+@router.get("/api/health/gemini")
 async def health_groq():
     """Verify Groq API configuration and connectivity."""
     from backend.services.ai_service import is_groq_configured, get_groq_client, GroqConfigurationError
